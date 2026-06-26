@@ -1,0 +1,129 @@
+# =============================================================================
+# ICU-Anomaly .gitignore
+# =============================================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+*.spec
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+
+# ─── CRITICAL: NEVER commit patient data ─────────────────────────────────────
+# MIMIC data (raw)
+data/mimic/
+data/raw/
+
+# Processed patient data (ICU stay features, labels)
+data/processed/vitals/
+data/processed/labs/
+data/processed/labels/
+data/processed/*.parquet
+data/processed/cohort.csv
+data/processed/sepsis_labels.csv
+data/processed/*_ids.csv
+# (normalizer_stats.json CAN be committed — contains no PHI)
+!data/processed/normalizer_stats.json
+
+# Model checkpoints (large binary files — use DVC or model registry)
+checkpoints/
+experiments/*/checkpoints/
+*.pt
+*.pth
+*.ckpt
+# Exception: small demo model weights
+!demo/
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# Results (large outputs)
+results/figures/
+results/tables/
+results/simulation/
+*.json
+!configs/*.json
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+notebooks/**/.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# W&B
+wandb/
+
+# Jupyter
+*.ipynb
+!notebooks/demo.ipynb    # keep demo notebook
+
+# Distribution
+*.tar.gz
+*.whl
+
+# Temporary
+tmp/
+temp/
+scratch/
+
+# Environment variables (NEVER commit credentials)
+.env
+.env.local
+.env.*.local
+secrets.yaml
+credentials.json
